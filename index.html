@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>UI/UX Jira 最小最可行效能方案（MVP）· DES Playbook</title>
+  <title>UI/UX Jira 最小最可行效能方案（MVP v2）· DES Playbook</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235E6AD2'/%3E%3Crect x='6' y='7' width='5.5' height='18' rx='1.5' fill='%23fff'/%3E%3Crect x='13.2' y='7' width='5.5' height='12.5' rx='1.5' fill='%23fff' opacity='0.82'/%3E%3Crect x='20.5' y='7' width='5.5' height='8' rx='1.5' fill='%23fff' opacity='0.6'/%3E%3C/svg%3E" />
   <style>
     /* =====================================================================
        Design System: Linear-inspired Obsidian / High-Contrast Light
@@ -2121,6 +2122,180 @@
         color: #111111 !important;
       }
     }
+
+    /* =====================================================================
+       View 7: Epic & Multi-Child Governance Simulator
+       ===================================================================== */
+    .epic-container {
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .epic-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .epic-prog-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .epic-prog-track {
+      flex: 1 1 220px;
+      height: 8px;
+      border-radius: var(--radius-full);
+      background: var(--bg-shell);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .epic-prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--st-done);
+      transition: width 220ms var(--ease-out);
+    }
+    .rule-alert-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .rule-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+      background: var(--bg-shell);
+      color: var(--text-secondary);
+    }
+    .rule-alert strong { color: var(--text-primary); }
+    .rule-alert.r6 { border-color: rgba(242, 201, 76, 0.4); background: rgba(242, 201, 76, 0.06); }
+    .rule-alert.r7 { border-color: rgba(76, 183, 130, 0.42); background: rgba(76, 183, 130, 0.07); }
+    .rule-alert.r7-cancel { border-color: rgba(138, 143, 152, 0.45); background: rgba(138, 143, 152, 0.09); }
+    .rule-alert.r8 { border-color: rgba(235, 87, 87, 0.42); background: rgba(235, 87, 87, 0.07); }
+
+    .tree-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tree-task {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      padding: 12px 14px;
+      transition: border-color var(--transition-fast);
+    }
+    .tree-task.has-sub-flag { border-left: 3px solid var(--st-danger); }
+    .tree-task.is-blocked { border-color: rgba(235, 87, 87, 0.45); }
+    .tree-task-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tree-task-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+    .tree-task-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .status-select {
+      background: var(--bg-shell);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 4px 8px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+    .status-select:hover { border-color: var(--accent); }
+    .tree-sub-list {
+      margin-top: 10px;
+      padding-top: 10px;
+      padding-left: 16px;
+      border-top: 1px solid var(--border-subtle);
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tree-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-shell);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+    .tree-sub-row.flagged {
+      border-color: rgba(235, 87, 87, 0.45);
+      background: rgba(235, 87, 87, 0.06);
+    }
+    .anti-mock {
+      border: 1px dashed rgba(235, 87, 87, 0.45);
+      border-radius: var(--radius-lg);
+      background: rgba(235, 87, 87, 0.04);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .anti-chip-wall {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .anti-chip {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg-shell);
+      color: var(--text-muted);
+    }
+    .anti-chip.buried {
+      border-color: rgba(235, 87, 87, 0.5);
+      color: var(--st-danger);
+      background: var(--st-danger-bg);
+    }
+    .pipeline-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr) 16px minmax(0, 1fr) 16px minmax(0, 1.25fr);
+      gap: 5px;
+      align-items: stretch;
+    }
+    @media (max-width: 1100px) {
+      .pipeline-4 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 960px) {
+      .status-select { min-height: 44px; padding: 0 10px; }
+    }
   </style>
 </head>
 <body>
@@ -2202,6 +2377,13 @@
             </span>
             <span class="nav-shortcut">6</span>
           </button></li>
+          <li><button class="nav-item" type="button" data-view="epics">
+            <span class="nav-item-left">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7v5H4zM13 6h7v4h-7zM13 13h7v5h-7zM4 14h7v4H4z"/></svg>
+              <span>长篇故事与大单治理</span>
+            </span>
+            <span class="nav-shortcut">7</span>
+          </button></li>
         </ul>
       </nav>
 
@@ -2271,11 +2453,10 @@
               <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4Z"/></svg>
               <span>Jira Cloud · Team / Company 双模式 · 项目 Key: DES</span>
             </div>
-            <h1 id="overview-h1" class="hero-title">UI/UX 团队 Jira 最小最可行效能方案（MVP）</h1>
+            <h1 id="overview-h1" class="hero-title">UI/UX 团队 Jira 最小最可行效能方案（MVP v2）</h1>
             <p class="hero-lead">
-              面向 <strong>3–15 人 UI/UX 设计团队</strong>及其协同 PM、研发、QA：提效不在于照搬研发的重表单与多级审批，而在于用
-              <strong>1 个独立 Kanban 看板 + 6 态精简流转 + ≤10 个核心字段 + 原生 Flag 阻塞标旗</strong>，在保证
-              <strong>设计师每天操作 Jira ≤ 3 分钟</strong>的前提下，彻底解决需求分散、隐性插单与走查失控三大痛点。
+              面向 <strong>3–15 人 UI/UX 设计团队</strong>及其协同 PM、研发、QA：核心是用
+              <strong>1 个独立 Kanban 看板 + 6 态精简流转 + ≤10 个核心字段 + 原生 Flag 阻塞标旗</strong>守住<strong>每日 ≤ 3 分钟</strong>底线；遇到跨周大改版时，按需激活 <strong>三层双轨架构（Epic → Design Task → ≤5 Sub-task）+ Wave 分批放行 + 父子联动规则 6/7/8</strong>，彻底根治 Sub-task 爆炸与进度黑盒。
             </p>
             <div class="spec-strip">
               <div class="spec-cell">
@@ -2301,7 +2482,7 @@
           <div class="callout callout-info">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg>
             <div>
-              <strong>统一约定：</strong>全站 JQL 示例统一采用项目 Key <span class="inline-code">DES</span>、英文 Jira Status 名（映射中文看板列），以及<strong>无 <span class="inline-code">#</span> 前缀</strong>的极简 <span class="inline-code">Labels</span>（<span class="inline-code">插单</span>、<span class="inline-code">需走查</span>）。可通过左侧全局切换器在 <strong data-bind="modeLabelShort">Team-managed (3–8人)</strong> 与另一模式间实时联动。
+              <strong>统一约定：</strong>全站 JQL 示例统一采用项目 Key <span class="inline-code">DES</span>、英文 Jira Status 名（映射中文看板列），以及<strong>无 <span class="inline-code">#</span> 前缀</strong>的极简 <span class="inline-code">Labels</span>（<span class="inline-code">插单</span>、<span class="inline-code">需走查</span>）。可通过左侧全局切换器在 <strong data-bind="labelShort">Team-managed (3–8人)</strong> 与另一模式间实时联动。
             </div>
           </div>
 
@@ -2329,13 +2510,13 @@
               <div class="formula-term">
                 <span class="formula-term-k">03 · FOCUS</span>
                 <span class="formula-term-v">限量在制</span>
-                <span class="formula-term-d">WIP 上限护专注 + 插单 1 换 1 置换协议</span>
+                <span class="formula-term-d">WIP 上限 + Wave 分批放行 + 插单置换</span>
               </div>
               <div class="formula-op" aria-hidden="true">+</div>
               <div class="formula-term">
                 <span class="formula-term-k">04 · LOOP</span>
                 <span class="formula-term-v">轻量化闭环</span>
-                <span class="formula-term-d">6 态看板 + 原生 Flag + 交付与走查收口</span>
+                <span class="formula-term-d">6 态看板 + 原生 Flag + 父子聚合</span>
               </div>
               <div class="formula-op" aria-hidden="true">=</div>
               <div class="formula-result">
@@ -2377,6 +2558,11 @@
                     <td><strong>隐性插单与走查黑洞</strong></td>
                     <td>临时任务打断深度思考；交付后失联，上线前才发现视觉走样</td>
                     <td>WIP 上限保护 + 1 换 1 插单置换协议 + <span class="inline-code">交付与走查</span> 列托底闭环</td>
+                  </tr>
+                  <tr>
+                    <td><strong>大需求 <span class="inline-code">Sub-task</span> 爆炸与进度黑盒</strong></td>
+                    <td>把 30 个页面塞进 1 张巨型卡配 20 个子任务，WIP 失效、进度失真、子单卡死父单隐身</td>
+                    <td>三层双轨制（<span class="inline-code">Epic → Design Task → ≤5 Sub-task</span>）+ 原生 <span class="inline-code">Parent</span> + Wave Gating 分批放行 + 规则 6/7/8</td>
                   </tr>
                 </tbody>
               </table>
@@ -2441,7 +2627,8 @@
           <div class="section" style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-primary" type="button" data-jump-view="board">体验交互式 6 态看板模拟器</button>
             <button class="btn" type="button" data-jump-view="workflow">查看 SVG 状态机与 5 条自动化</button>
-            <button class="btn" type="button" data-jump-view="cheatsheet">打开一页纸速查卡</button>
+            <button class="btn" type="button" data-jump-view="epics">查看长篇故事与多子单治理</button>
+            <button class="btn" type="button" data-jump-view="cheatsheet">打开 10 条一页纸速查卡</button>
           </div>
         </section>
 
@@ -2456,7 +2643,7 @@
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span class="pill pill-demo">示例数据 / Demo</span>
-              <span class="pill pill-accent" data-bind="modeLabelShort">Team-managed (3–8人)</span>
+              <span class="pill pill-accent" data-bind="labelShort">Team-managed (3–8人)</span>
             </div>
           </div>
 
@@ -2505,7 +2692,7 @@
               </p>
             </div>
             <div class="card card-tight">
-              <div style="font-size:13px;font-weight:600;margin-bottom:4px;">异常态与隐藏终态 <span class="inline-code">Cancelled</span>（<span data-bind="modeLabelShort">Team-managed (3–8人)</span>）</div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:4px;">异常态与隐藏终态 <span class="inline-code">Cancelled</span>（<span data-bind="labelShort">Team-managed (3–8人)</span>）</div>
               <p id="resolution-mode-note" style="font-size:12.5px;color:var(--text-secondary);line-height:1.6;"></p>
             </div>
           </div>
@@ -2524,7 +2711,7 @@
                 <button class="tab-btn active" type="button" data-schema-filter="all">全部 <span class="tab-count">10</span></button>
                 <button class="tab-btn" type="button" data-schema-filter="dor">提单必填 DoR <span class="tab-count">6</span></button>
                 <button class="tab-btn" type="button" data-schema-filter="exec">排期执行补充 <span class="tab-count">4</span></button>
-                <button class="tab-btn" type="button" data-schema-filter="native">原生轻量标记 <span class="tab-count">3</span></button>
+                <button class="tab-btn" type="button" data-schema-filter="native">原生能力与标记 <span class="tab-count">4</span></button>
               </div>
             </div>
 
@@ -2695,12 +2882,19 @@
                   </tr>
                   <tr>
                     <td><strong>Sub-task</strong></td>
-                    <td><strong>严格克制</strong>，仅作可选辅助</td>
-                    <td>同一 <span class="inline-code">Design Task</span> 确需多人并行，或复杂 L 单放走查清单</td>
-                    <td>禁止把“初稿→改稿→切图→走查”拆成一堆 Sub-task</td>
+                    <td><strong>严格克制（硬红线 ≤ 5 个/单）</strong>，仅作原子协作辅助</td>
+                    <td>同一 <span class="inline-code">M/L</span> <span class="inline-code">Design Task</span> 确需多人分工种协作，或复杂单放走查清单</td>
+                    <td>超过 5 个或需独立交付研发时<strong>强制升级为 <span class="inline-code">Epic + 多个 Design Task</span></strong></td>
                   </tr>
                 </tbody>
               </table>
+            </div>
+            <div class="callout callout-info" style="margin-top:12px;">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg>
+              <div>
+                <strong>WIP 与主看板根 Filter 防重复计数：</strong>主看板各列 WIP 严格仅计 <span class="inline-code">issuetype in ("Design Task", "Design Bug")</span>（排除 <span class="inline-code">Epic</span> 与 <span class="inline-code">Sub-task</span>）。<span class="inline-code">Company-managed</span> 看板根 Filter 推荐：<span class="inline-code">project = DES AND issuetype in ("Design Task", "Design Bug") ORDER BY Rank ASC</span>。大需求拆单与 Wave Gating 详见
+                <button class="btn btn-sm" type="button" data-jump-view="epics" style="margin-left:6px;">视图 7：长篇故事治理</button>
+              </div>
             </div>
             <div class="two-col" style="margin-top:12px;">
               <div class="card card-tight">
@@ -2957,8 +3151,10 @@
           <div class="section">
             <div class="section-head">
               <div>
-                <h2 class="section-title">5 条最高 ROI 原生 Jira Cloud Automation 规则</h2>
-                <p class="section-desc">第 1 周先开规则 1 / 2 / 4，第 3 周补齐规则 3 / 5。可一键复制每条 JQL 与评论 Smart Value。</p>
+                <h2 class="section-title">8 条最高 ROI 原生 Jira Cloud Automation 规则（本页展示日常 1–5）</h2>
+                <p class="section-desc">第 1 周开规则 1 / 2 / 4，第 3 周补齐 3 / 5；大项目父子联动规则 <strong>6 / 7 / 8</strong> 请前往
+                  <button class="btn btn-sm" type="button" data-jump-view="epics">视图 7：长篇故事治理</button> 查看与复制。
+                </p>
               </div>
             </div>
 
@@ -3004,8 +3200,22 @@
                     <td><strong>需求分诊 / 排期会（Intake Triage）</strong></td>
                     <td>≤8人每周 1 次；8–15人每周 2 次，15–20 min</td>
                     <td>Design Lead + PM（按需研发）</td>
-                    <td>放行达标 DoR 需求进 <span class="inline-code">Ready</span>，退回缺项需求</td>
-                    <td>先过 <span class="inline-code">插单</span> 置换，再过达标单定 <span class="inline-code">Assignee</span>/<span class="inline-code">Design Size</span>；信息不全一律留 <span class="inline-code">Backlog</span> 并 <span class="inline-code">@Reporter</span></td>
+                    <td>放行达标 DoR 需求及近期 <strong>Wave 1</strong> 进 <span class="inline-code">Ready</span>，退回缺项需求</td>
+                    <td>先过 <span class="inline-code">插单</span> 置换，再定 <span class="inline-code">Assignee</span>/<span class="inline-code">Design Size</span>；信息不全与远期 Wave 2 留 <span class="inline-code">Backlog</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>大需求拆单工作坊（Epic Kickoff &amp; Slicing）</strong></td>
+                    <td><strong>按需触发</strong>（仅超 L 大专项开，30–45 min）</td>
+                    <td>PM + Lead + 主责/协同设计师</td>
+                    <td>MECE 拆解 <span class="inline-code">Design Task</span> 挂 <span class="inline-code">Parent</span>，划清 Wave 1/2 与里程碑</td>
+                    <td>建 <span class="inline-code">DES-200</span> 关联 <span class="inline-code">PROD-88</span> 并填「模板 D」；仅放行 Wave 1（3–5 张）进 <span class="inline-code">Ready</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>多人并行 Epic 专项对齐</strong></td>
+                    <td><strong>按需触发</strong>（≥2 人并行同 Epic，每周 10 min）</td>
+                    <td>Design Lead + 并行设计师</td>
+                    <td>3 问过单：阻塞穿透、上游 <span class="inline-code">blocks</span> 解锁、Wave 2 放行或收口</td>
+                    <td>Team 用 <span class="inline-code">Group by → Epic</span>；Company 用 <span class="inline-code">Epic Panel</span> 或过滤器 5 聚焦</td>
                   </tr>
                   <tr>
                     <td><strong>看板异步 / 短站会</strong></td>
@@ -3044,13 +3254,14 @@
           <div class="section">
             <div class="section-head">
               <div>
-                <h2 class="section-title">三套一键复制落地模板</h2>
+                <h2 class="section-title">四套一键复制落地模板</h2>
                 <p class="section-desc">切换模板标签直接预览并一键复制 Markdown 原文到 Jira 描述或评论。</p>
               </div>
               <div class="tab-bar" role="tablist" aria-label="落地模板切换" id="template-tabs">
                 <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tpl="A">模板 A · 提单</button>
                 <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tpl="B">模板 B · 走查清单</button>
                 <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tpl="C">模板 C · 插单协议</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tpl="D">模板 D · Epic 蓝图</button>
               </div>
             </div>
 
@@ -3079,7 +3290,7 @@
               <h1 id="metrics-h1" class="page-title">效能度量与 4 周落地</h1>
               <p class="page-sub">5 项零第三方插件核心指标（精准 JQL 无 <span class="inline-code">resolved</span> 空值坑）+ 虚荣指标黑名单 + 4 周渐进路线图与 6 条推行原则。</p>
             </div>
-            <span class="pill pill-accent" data-bind="modeLabelShort">Team-managed (3–8人)</span>
+            <span class="pill pill-accent" data-bind="labelShort">Team-managed (3–8人)</span>
           </div>
 
           <div class="callout callout-info" style="margin-bottom:16px;">
@@ -3102,8 +3313,12 @@
               <span class="pill pill-danger">长期 &gt; 20% 需治理上游规划</span>
             </div>
             <div class="code-line">
-              <code>project = DES AND labels = "插单" AND created &gt;= -30d</code>
-              <button class="copy-btn" type="button" data-copy-text='project = DES AND labels = "插单" AND created >= -30d'>复制</button>
+              <code>project = DES AND issuetype in ("Design Task", "Design Bug") AND labels = "插单" AND created &gt;= -30d</code>
+              <button class="copy-btn" type="button" data-copy-text='project = DES AND issuetype in ("Design Task", "Design Bug") AND labels = "插单" AND created >= -30d'>复制</button>
+            </div>
+            <div style="margin-top:8px;font-size:12px;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span>提示：大项目专属度量（指标 6 Epic 推进与阻塞穿透、指标 7 范围蔓延观察）已整合在视图 7。</span>
+              <button class="btn btn-sm" type="button" data-jump-view="epics">查看指标 6 &amp; 7</button>
             </div>
           </div>
 
@@ -3189,10 +3404,10 @@
           <article class="cheatsheet-poster" aria-label="UI/UX × 产品研发 Jira 极简协同公约（MVP）">
             <div class="cs-head">
               <div>
-                <h2 class="cs-title">UI/UX × 产品研发 Jira 极简协同公约（MVP）</h2>
-                <div class="cs-meta">适用：3–15 人 UI/UX 团队 · 项目 Key: DES · 无 # 标签（插单 / 需走查）· Jira Cloud</div>
+                <h2 class="cs-title">UI/UX × 产品研发 Jira 极简协同公约（MVP v2 · 10 条）</h2>
+                <div class="cs-meta">适用：3–15 人 UI/UX 团队 · 项目 Key: DES · 原生 Parent 零字段膨胀 · 无 # 标签（插单 / 需走查）</div>
               </div>
-              <span class="pill pill-accent" data-bind="modeLabelShort">Team-managed (3–8人)</span>
+              <span class="pill pill-accent" data-bind="labelShort">Team-managed (3–8人)</span>
             </div>
             <ol class="cs-list" id="cheatsheet-list"></ol>
             <div class="cs-foot">
@@ -3200,6 +3415,230 @@
               <span class="mono" id="cs-mode-foot">当前模式：Team-managed · Priority 映射 Highest/High/Medium</span>
             </div>
           </article>
+        </section>
+
+        <!-- ===============================================================
+             VIEW 7: 长篇故事与大单治理 (Epic & Multi-Child Governance)
+             =============================================================== -->
+        <section id="view-epics" class="view-panel" aria-labelledby="epics-h1">
+          <div class="page-head">
+            <div>
+              <h1 id="epics-h1" class="page-title">长篇故事与大单治理</h1>
+              <p class="page-sub">中小需求保持单卡 6 态极简流转；仅当跨 <strong>≥2 周、&gt;L（&gt;5 人日）、≥3 模块或 ≥2 人并行</strong>时，按需激活三层双轨治理层。</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="pill pill-demo">示例数据 / Demo</span>
+              <span class="pill pill-accent" data-bind="labelShort">Team-managed (3–8人)</span>
+            </div>
+          </div>
+
+          <div class="callout callout-warn" style="margin-bottom:14px;">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+            <div>
+              <strong>示例数据声明：</strong>下方 <span class="inline-code">DES-200</span>（关联 <span class="inline-code">PROD-88</span>）与全部子单/<span class="inline-code">Sub-task</span> 均为<strong>模拟演示数据（Demo）</strong>，可直接切换子单状态或 <span class="inline-code">Sub-task</span> 标旗，实时体验进度条重算与 <strong>Automation 规则 6 / 7 / 8</strong> 的触发逻辑。
+            </div>
+          </div>
+
+          <!-- Architecture Switcher + Filters -->
+          <div class="section" style="margin-top:0;">
+            <div class="section-head">
+              <div class="tab-bar" role="tablist" aria-label="架构对比视图" id="epic-arch-tabs">
+                <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-arch="recommended">推荐：三层架构交互模拟器</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-arch="antipattern">反模式：Sub-task 爆炸对比</button>
+              </div>
+              <div id="epic-sim-controls" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="filter-pills" id="epic-wave-filters" role="group" aria-label="按 Wave 或阻塞筛选子单">
+                  <button class="qf-btn active" type="button" data-ewave="all">全部</button>
+                  <button class="qf-btn" type="button" data-ewave="W1">Wave 1</button>
+                  <button class="qf-btn" type="button" data-ewave="W2">Wave 2</button>
+                  <button class="qf-btn" type="button" data-ewave="blocked">仅阻塞</button>
+                </div>
+                <button id="epic-reset-btn" class="btn btn-sm" type="button">重置演示状态</button>
+              </div>
+            </div>
+
+            <div id="epic-simulator-root"></div>
+          </div>
+
+          <!-- MECE Slicing + Cross-project Decision -->
+          <div class="section">
+            <div class="section-head">
+              <h2 class="section-title">4 种 MECE 拆单维度选型表 &amp; <span class="inline-code">Sub-task ≤ 5</span> 强制升级红线</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:22%">优先级与维度</th>
+                    <th style="width:24%">适用场景</th>
+                    <th style="width:30%">拆分示例（<span class="inline-code">DES-200</span> V3.0 结账改版）</th>
+                    <th style="width:24%">常见错误反例</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>① 按业务子流程 / 功能域</strong><br><span class="pill pill-accent" style="margin-top:4px;">首选默认</span></td>
+                    <td>多模块功能改版、新业务闭环、中后台系统</td>
+                    <td><span class="inline-code">DES-201</span> 购物车与凑单 / <span class="inline-code">DES-202</span> 订单确认 / <span class="inline-code">DES-203</span> 收银台 / <span class="inline-code">DES-204</span> 结果异常态</td>
+                    <td>同时建“购物车交互”“购物车视觉”再建“全站弹窗汇总”（交叉重叠）</td>
+                  </tr>
+                  <tr>
+                    <td><strong>② 按设计阶段</strong>（0→1 探索）</td>
+                    <td>高度不确定、方向未定调的新产品或品牌升级</td>
+                    <td><span class="inline-code">DES-210</span> 信息架构探索 / <span class="inline-code">DES-211</span> 关键屏定调 / <span class="inline-code">DES-212</span> 全量页面延展</td>
+                    <td>方向未锁定就把 15 张高保真页面单一次性全放进 <span class="inline-code">Ready</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>③ 按发布批次（Wave）</strong></td>
+                    <td>总周期长、研发分多 Sprint 逐步上线的项目</td>
+                    <td>Wave 1（核心主流程必上线） / Wave 2（体验增强、次要入口）</td>
+                    <td>把远期 P2 愿望清单和下周必发 P0 混在同一批排期</td>
+                  </tr>
+                  <tr>
+                    <td><strong>④ 按端拆分</strong>（仅限特例）</td>
+                    <td>多端交互差异极大 <strong>且</strong> 分属不同设计师并行</td>
+                    <td><span class="inline-code">DES-220</span> 商家 Web 配置工作台 / <span class="inline-code">DES-221</span> 顾客小程序体验</td>
+                    <td>同一套响应式布局机械拆成 iOS / Android / Web 三张重复单</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="two-col" style="margin-top:12px;">
+              <div class="card card-tight">
+                <div style="font-size:13px;font-weight:600;margin-bottom:4px;">镜像关联 <span class="inline-code">DES-200 ↔ PROD-88</span>（首推，90% 团队适用）</div>
+                <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.6;">Team/Company 双模式均无痛支持；仅聚合 <span class="inline-code">DES</span> 内设计子单进度（<strong>100% 纯净设计进度条</strong>），独立设置早于提测 1 个迭代的里程碑与 <span class="inline-code">00 Cover &amp; Index</span> 链接。</p>
+              </div>
+              <div class="card card-tight">
+                <div style="font-size:13px;font-weight:600;margin-bottom:4px;">原生 <span class="inline-code">Parent</span> 字段零膨胀优势（替代旧 <span class="inline-code">Epic Link</span>）</div>
+                <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.6;">新版 Jira Cloud 以系统原生 <span class="inline-code">Parent</span> 统一替代旧版 <span class="inline-code">Epic Link</span> 与 <span class="inline-code">Parent Link</span>，<strong>不计入 10 个核心填报字段</strong>。全站 JQL 统一使用现代 <span class="inline-code">parent</span> 语法，禁混旧字段。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Layer View Strategy + 2 Epic Quick Filters -->
+          <div class="section">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">多维度四层视图配置（不增状态列，按角色分层透视）</h2>
+                <p class="section-desc" id="epic-mode-focus-hint"></p>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-bottom:12px;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:22%">视图层级</th>
+                    <th style="width:20%">主看角色与频率</th>
+                    <th style="width:32%">配置方式（随双模式）</th>
+                    <th style="width:26%">解决什么问题</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. 宏观：Timeline（时间轴）</strong></td>
+                    <td>PM / 管理层 / Lead</td>
+                    <td>开启左侧 <span class="inline-code">Timeline</span>，仅看 <span class="inline-code">Epic</span> 起止区间与内置聚合进度条</td>
+                    <td>一眼掌握长篇故事是否按里程碑推进、提前识别撞车</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. 中观：Backlog + Wave Gating</strong></td>
+                    <td>Lead + PM（每周分诊）</td>
+                    <td>开启独立 <span class="inline-code">Kanban Backlog</span>，20–30 张子单全留 <span class="inline-code">Backlog</span>，仅放行未来 1–2 周 Wave 1 进 <span class="inline-code">Ready</span></td>
+                    <td>严防 30 张子单一次性灌爆主看板</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. 微观：主看板 + Epic 聚焦</strong></td>
+                    <td>全员设计师（站会/对齐）</td>
+                    <td>Company-managed 开左侧 <span class="inline-code">Epic Panel</span> 或临时切 <span class="inline-code">Swimlane: Epics</span>；Team-managed 用 <span class="inline-code">Group by → Epic</span></td>
+                    <td>聚焦单 Epic 内部卡点与 <span class="inline-code">blocks</span> 衔接</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. 原子：折叠/排除 <span class="inline-code">Sub-task</span></strong></td>
+                    <td>经办设计师（卡片详情内）</td>
+                    <td>Company-managed 根 Filter 排除 <span class="inline-code">Sub-task</span>；Team-managed 默认折叠收于父卡内</td>
+                    <td>主看板永远聚焦交付级 <span class="inline-code">Design Task</span> / <span class="inline-code">Design Bug</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="two-col">
+              <div class="card card-tight">
+                <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;">Epic 过滤器 5：单 Epic 聚焦（例 <span class="inline-code">DES-200</span>，无 ORDER BY）</div>
+                <div class="code-line">
+                  <code>parent = DES-200 AND statusCategory != Done</code>
+                  <button class="copy-btn" type="button" data-copy-text="parent = DES-200 AND statusCategory != Done">复制</button>
+                </div>
+              </div>
+              <div class="card card-tight">
+                <div style="font-size:12.5px;font-weight:600;margin-bottom:6px;">Epic 过滤器 6：全部大项目活跃子单（反查独立单改 <span class="inline-code">parent is EMPTY</span>）</div>
+                <div class="code-line">
+                  <code>issuetype in ("Design Task", "Design Bug") AND parent is not EMPTY AND statusCategory != Done</code>
+                  <button class="copy-btn" type="button" data-copy-text='issuetype in ("Design Task", "Design Bug") AND parent is not EMPTY AND statusCategory != Done'>复制</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Automation Rules 6 / 7 / 8 -->
+          <div class="section">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">新增原生 Jira Cloud Automation 规则 6 / 7 / 8（父子状态联动）</h2>
+                <p class="section-desc">保持默认<strong>关闭</strong> <span class="inline-code">Allow other rule actions to trigger this rule</span> 防死循环；<span class="inline-code">statusCategory = Done</span> 同时覆盖 <span class="inline-code">Done</span> 与 <span class="inline-code">Cancelled</span>。</p>
+              </div>
+            </div>
+            <div id="epic-automation-list" class="auto-list"></div>
+          </div>
+
+          <!-- Template D quick box -->
+          <div class="section">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">一键复制：模板 D（长篇故事 Epic 拆单蓝图）</h2>
+                <p class="section-desc">对应 <span class="inline-code">Epic</span> 的 <span class="inline-code">Description</span>，已在视图 4 模板工作台同步收录。</p>
+              </div>
+              <button id="epic-copy-tpld-btn" class="btn btn-primary btn-sm" type="button">一键复制模板 D</button>
+            </div>
+            <pre id="epic-tpld-pre" class="template-pre"></pre>
+          </div>
+
+          <!-- Metrics 6 & 7 -->
+          <div class="section">
+            <div class="section-head">
+              <h2 class="section-title">大项目专属 2 项度量（现代 <span class="inline-code">parent</span> 语法）</h2>
+            </div>
+            <div id="epic-metrics-grid" class="metrics-grid"></div>
+          </div>
+
+          <!-- 4 Anti-bureaucracy Pitfalls -->
+          <div class="section">
+            <div class="section-head">
+              <h2 class="section-title">多子单治理 4 条避坑指南（防退回重官僚）</h2>
+            </div>
+            <div class="two-col">
+              <div class="principle-card">
+                <div class="principle-idx">01 · WAVE GATING</div>
+                <div class="principle-title">宁留 Backlog，绝不一次倒进 Ready</div>
+                <p class="principle-desc">20–30 张子单全留折叠池，永远只在 Ready 放未来 1–2 周研发真要开工的批次。</p>
+              </div>
+              <div class="principle-card">
+                <div class="principle-idx">02 · NO EXPLOSION</div>
+                <div class="principle-title">宁升 Design Task，绝不让 Sub-task 爆炸</div>
+                <p class="principle-desc">需独立提审、独立交付研发，或单卡下 Sub-task &gt; 5，立刻升级为 Epic + 多个 Design Task。</p>
+              </div>
+              <div class="principle-card">
+                <div class="principle-idx">03 · CONTAINER ONLY</div>
+                <div class="principle-title">守住 Epic 容器身份，别当超级执行单</div>
+                <p class="principle-desc">不把画图与走查细节塞进 Epic，Epic 只放总目录链接、总目标和靠规则 6/7 聚合的状态。</p>
+              </div>
+              <div class="principle-card">
+                <div class="principle-idx">04 · ≤10 FIELDS</div>
+                <div class="principle-title">守住 ≤ 10 字段底线，不造第二套 Jira</div>
+                <p class="principle-desc">原生 Parent 零成本打通层级，绝不为大项目新增产品线 / 审批人 / 波次下拉等冗余字段。</p>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
     </div>
@@ -3232,7 +3671,7 @@
       <div class="cmd-foot">
         <span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span>
         <span><kbd>Enter</kbd> 执行</span>
-        <span><kbd>1</kbd>–<kbd>6</kbd> 秒切视图</span>
+        <span><kbd>1</kbd>–<kbd>7</kbd> 秒切视图</span>
       </div>
     </div>
   </div>
@@ -3278,7 +3717,8 @@
         workflow:   { title: '执行路径与自动化', shortcut: '3' },
         playbook:   { title: '团队实操与模板', shortcut: '4' },
         metrics:    { title: '效能度量与 4 周落地', shortcut: '5' },
-        cheatsheet: { title: '一页纸速查卡', shortcut: '6' }
+        cheatsheet: { title: '一页纸速查卡', shortcut: '6' },
+        epics:      { title: '长篇故事与大单治理', shortcut: '7' }
       };
 
       var MODE_CONFIG = {
@@ -3294,6 +3734,7 @@
           swimlaneHint: '泳道策略（Team-managed）：不支持自定义 JQL 泳道；日常使用右上角 Group by → Priority，短站会临时切为 Group by → Assignee。',
           resolutionNote: '隐藏终态 Cancelled（Status Category = Done）不入主列。Team-managed 默认界面不暴露编辑框且无经典 Post-function：通过 Workflow rule（Update an issue field）或极简 Automation 在进入 Cancelled 时写入 Resolution = Won\'t Do；若需按 resolved 筛选，须同步为 Done 写入 Resolution = Done，否则度量统一使用 statusCategoryChangedDate。',
           metricsResolutionNote: '当前为 Team-managed 模式：若未配置自动化写入 Resolution，请直接保持 status = "Done" AND statusCategoryChangedDate >= -30d。',
+          epicFocusHint: '当前模式（Team-managed）：主看板使用右上角 Group by → Epic 一键按长篇故事聚合展开；日常切回 Priority。',
           csFoot: '当前模式：Team-managed · Priority 映射 Highest / High / Medium · Cycle time report'
         },
         company: {
@@ -3308,6 +3749,7 @@
           swimlaneHint: '泳道策略（Company-managed）：支持 2 条自定义 JQL 泳道 — ① 紧急与插单 (Expedite): priority = P0 OR labels = "插单"；② 标准需求 (Everything else)。不为 Flagged 单建泳道。',
           resolutionNote: '隐藏终态 Cancelled（Status Category = Done）不入主列。Company-managed 原生支持 Transition Screen 与 Post-function：进入 Cancelled 时写入 Resolution = Won\'t Do 或 Duplicate；进入 Done 时同步写入 Resolution = Done。',
           metricsResolutionNote: '当前为 Company-managed 模式：若已用 Post-function 在 Done 写入 Resolution = Done，可等效使用 resolved >= -30d；排查取消项时仍须注意 resolution is EMPTY 保护。',
+          epicFocusHint: '当前模式（Company-managed）：开启左侧 Epic Panel 筛选，或专项对齐会临时切 Swimlane: Epics；主看板根 Filter 排除 Sub-task。',
           csFoot: '当前模式：Company-managed · Priority Scheme P0 / P1 / P2 · Control Chart'
         }
       };
@@ -3316,22 +3758,22 @@
         {
           slot: '0–15 min',
           title: '建项目与层级',
-          desc: '创建独立 Jira Cloud Kanban 项目（Key：DES），选定 Team-managed（3–8 人无 Admin 快速跑通）或 Company-managed（6–15 人有 Admin 一步到位）；配置 Epic / Design Task / Design Bug / Sub-task。'
+          desc: '创建独立 Jira Cloud Kanban 项目（Key：DES），选定 Team-managed（3–8 人）或 Company-managed（6–15 人）；配置 Epic / Design Task / Design Bug / Sub-task，开启 Timeline 与 Kanban Backlog。'
         },
         {
           slot: '15–30 min',
           title: '配字段与模板',
-          desc: '仅保留 10 个核心活跃字段（确认 Requirement Link、Figma Link 为 URL 类型，Design Size 为 S/M/L 单选），核对 Priority 的 P0/P1/P2 映射；将「模板 A」设为需求提单默认规范。'
+          desc: '仅保留 10 个核心活跃字段（Requirement Link、Figma Link 为 URL，Design Size 为 S/M/L 单选），核对 Priority 映射与原生 Parent 挂载；普通单用「模板 A」，大需求用「模板 D」。'
         },
         {
           slot: '30–45 min',
           title: '配看板与过滤器',
-          desc: '建立 6 态主看板列 + 隐藏终态 Cancelled（Status Category = Done）；为 设计中 等列设 WIP 上限；给 1 张测试卡点一次 Add flag 激活 Flagged 索引，配置泳道与 4 个 Quick/Custom Filters；精简卡片仅展示 Due Date、Design Size、Labels。'
+          desc: '建 6 态主看板列 + 隐藏终态 Cancelled；主看板仅计数 Design Task / Design Bug（折叠排除 Epic / Sub-task）；设 WIP 上限；点 1 次 Add flag 激活索引，配泳道、4 个日常 + 2 个 Epic 维度 Quick/Custom Filters。'
         },
         {
           slot: '45–60 min',
           title: '装插件与开跑',
-          desc: '安装官方免费插件 Figma for Jira 完成授权；上线 5 条高 ROI 原生 Automation（可先在第 1 周开规则 1/2/4，第 3 周补齐规则 3/5）；把文末《团队一页纸速查卡》置顶群公告，拉 1–2 个高频 PM/研发小组试跑。'
+          desc: '安装官方免费插件 Figma for Jira；上线原生 Automation（首周开规则 1/2/4，第 3 周补 3/5，启动首个大型 Epic 时补 6/7/8）；置顶《10 条一页纸速查卡》，拉 1–2 个高频 PM/研发小组试跑。'
         }
       ];
 
@@ -3475,16 +3917,17 @@
         { idx: 1, group: 'dor',  name: 'Summary（标题）',          type: 'Short text（原生）',         req: '必填（DoR）',  stage: '提单时 / PM',                       value: '推荐格式：[端/模块] 需求简述，一眼看清对象' },
         { idx: 2, group: 'dor',  name: 'Issue Type（任务类型）',     type: 'Issue Type（原生）',         req: '必填（DoR）',  stage: '提单时 / PM 或设计师',               value: '限定 Design Task / Design Bug / Epic' },
         { idx: 3, group: 'dor',  name: 'Priority（优先级）',         type: 'Priority（原生）',           req: '必填（DoR）',  stage: '提单时 / PM（Lead 仲裁）',           value: '统一 P0 / P1 / P2 语义（随模式映射）' },
-        { idx: 4, group: 'dor',  name: 'Description（描述）',        type: 'Paragraph（原生）',          req: '必填（DoR）',  stage: '提单时 / PM',                       value: '套用 5 项精简模板（模板 A），不拆碎字段' },
+        { idx: 4, group: 'dor',  name: 'Description（描述）',        type: 'Paragraph（原生）',          req: '必填（DoR）',  stage: '提单时 / PM',                       value: '普通单套用模板 A；长篇故事 Epic 套用模板 D' },
         { idx: 5, group: 'dor',  name: 'Requirement Link（需求链接）', type: 'URL（自定义）',             req: '必填（DoR）',  stage: '提单时 / PM',                       value: '指向 PRD / 文档 / 线上地址，确保唯一需求源' },
         { idx: 6, group: 'dor',  name: 'Due Date（期望交付日）',     type: 'Date（原生）',               req: '必填（DoR）',  stage: '提单时 / PM（排期确认）',             value: '对齐研发开发/提测节点，驱动临期预警' },
         { idx: 7, group: 'exec', name: 'Assignee（经办人）',         type: 'User Picker（原生）',        req: '排期前必填',   stage: 'Ready 阶段 / Design Lead',          value: '明确唯一责任设计师，驱动 WIP 负荷管控' },
-        { idx: 8, group: 'exec', name: 'Design Size（工作量估算）',  type: 'Select List single（自定义）', req: '排期前必填', stage: 'Ready 阶段 / 设计师或 Lead',         value: '仅 S（≤0.5d）/ M（1–2d）/ L（3–5d）；>L 强制拆分' },
-        { idx: 9, group: 'exec', name: 'Figma Link（设计稿唯一链接）', type: 'URL（自定义）',             req: '提审前必填',   stage: 'In Progress → In Review / 设计师',   value: '直达对应 Figma Section/Frame，杜绝翻群找稿' },
-        { idx: 10, group: 'exec', name: 'Linked Issues（关联研发单）', type: 'Issue Links（原生）',       req: '交付前必填',   stage: 'In Review → Handoff / PM 或设计师',  value: '以 blocks / relates to 打通研发 Story' }
+        { idx: 8, group: 'exec', name: 'Design Size（工作量估算）',  type: 'Select List single（自定义）', req: '排期前必填', stage: 'Ready 阶段 / 设计师或 Lead',         value: '仅 S（≤0.5d）/ M（1–2d）/ L（3–5d）；>L 强拆 Epic + 子单' },
+        { idx: 9, group: 'exec', name: 'Figma Link（设计稿唯一链接）', type: 'URL（自定义）',             req: '提审前必填',   stage: 'In Progress → In Review / 设计师',   value: 'Epic 填 00 Cover & Index；子单直达对应 Module/Section' },
+        { idx: 10, group: 'exec', name: 'Linked Issues（关联单）',    type: 'Issue Links（原生）',       req: '交付前必填',   stage: 'In Review → Handoff / PM 或设计师',  value: 'blocks / relates to 打通研发 Story、镜像 PROD-XX 或上游子单' }
       ];
 
       var NATIVE_MARKERS = [
+        { name: 'Parent（父级层级）',    mech: '系统原生层级面包屑',        spec: '替代旧 Epic Link；独立小需求留空，大需求子单挂父 Epic Key（如 DES-200），零字段膨胀' },
         { name: 'Reporter（提单人）',    mech: '系统自动记录',              spec: '零手动成本；信息缺失或变更时直接 @Reporter 澄清' },
         { name: 'Flagged（阻塞标旗）',   mech: '原生复选标记（Add flag）',   spec: '阻塞状态的唯一真相源；卡片留在原列不动，标旗并评论写明“原因 + 解阻人 + 预计恢复日”' },
         { name: 'Labels（标签）',        mech: '原生多值标签',              spec: '严控白名单：人工录入仅限 插单、需走查（无 #）；不额外维护 阻塞 标签' }
@@ -3637,7 +4080,7 @@
           condition: '使用两个独立的 If block（检查 B 置于检查 A 的 If block 之外，避免 A 为 0 条中断 B）',
           action: 'Advanced compare {{lookupIssues.size}} greater than 0 → Send Slack / email 汇总清单（updated <= -1d 为零插件轻量近似）',
           snippets: [
-            { label: '检查 A（已逾期 + T-1 临期）', code: 'project = DES AND status in ("Ready", "In Progress", "In Review") AND duedate is not EMPTY AND duedate <= endOfDay("+1d") ORDER BY priority ASC' },
+            { label: '检查 A（已逾期 + T-1 临期）', code: 'project = DES AND issuetype in ("Design Task", "Design Bug") AND status in ("Ready", "In Progress", "In Review") AND duedate is not EMPTY AND duedate <= endOfDay("+1d") ORDER BY priority ASC' },
             { label: '检查 B（阻塞疑似超 24h，独立 If block）', code: 'project = DES AND "Flagged" = Impediment AND statusCategory != Done AND updated <= -1d ORDER BY priority ASC' },
             { label: '汇总消息 Smart Value 模板', code: '{{#lookupIssues}}{{key}} {{summary}}（{{assignee.displayName}} | {{status.name}} | 截止 {{duedate.jiraDate}}）{{/}}' }
           ]
@@ -3715,6 +4158,43 @@
             '- 被置换卡片新交付日：YYYY-MM-DD',
             '- 仲裁与确认人：@Design Lead @原需求PM @插单PM'
           ].join('\n')
+        },
+        D: {
+          title: '模板 D：长篇故事 Epic 拆单蓝图（对应 Epic 的 Description）',
+          subtitle: '仅在跨 ≥2 周、>L（>5 人日）、≥3 模块或 ≥2 人并行的大专项中启用。',
+          text: [
+            '### 【Epic 拆单蓝图】长篇故事与多子单治理',
+            '',
+            '**1. 战略目标与边界（与 PM Kickoff 确认）**',
+            '- **业务目标**：（一句话说明本专项要解决的核心问题或版本里程碑）',
+            '- **关联研发大单**：`PROD-XX`（`Linked Issues`：`relates to` / `blocks`）',
+            '- **总 PRD / 需求文档**：[粘贴 `Requirement Link`]',
+            '- **Figma 总目录锚点**：[粘贴 `00 Cover & Index` 链接，同步填入 `Figma Link` 字段]',
+            '- **本期明确不做**：（写清边界，防止范围悄无声息膨胀）',
+            '',
+            '**2. 基线里程碑与批次放行（Wave Gating）**',
+            '- **Kickoff 日期 & 初始子单基线数**：YYYY-MM-DD（初始共 __ 张 `Design Task`）',
+            '- **Wave 1（首批放行进 `Ready`，对应未来 1–2 周研发开工）**：预计交付 YYYY-MM-DD',
+            '- **Wave 2（留 `Backlog` 待后续分诊放行）**：预计交付 YYYY-MM-DD',
+            '- **总闭环目标日（`Due Date`）**：YYYY-MM-DD',
+            '',
+            '**3. MECE 拆单清单（主力均用 `Design Task` + 原生 `Parent` 挂载）**',
+            '> 首选按「业务子流程/功能域」拆；探索型专项按「0→1 阶段」拆；差异大且分人再按端拆。',
+            '',
+            '| 子单 Key | 模块/子任务标题 | 拆单维度 | Size (S/M/L) | 经办人 | 前置依赖 (`blocks`) | 放行批次 |',
+            '| :--- | :--- | :--- | :---: | :--- | :--- | :---: |',
+            '| `DES-___` | [例] 0→1 方案探索与框架定调 | 阶段 | M | @设计师A | 无 | Wave 1 |',
+            '| `DES-___` | [例] 核心主流程高保真交互 | 功能域 | L | @设计师A | 被探索单 `blocks` | Wave 1 |',
+            '| `DES-___` | [例] 异常态与后台配置页 | 功能域 | M | @设计师B | 被主流程 `blocks` | Wave 2 |',
+            '| `DES-___` | [例] 多端适配与动效规范 | 端/延展 | S | @设计师B | 被主流程 `blocks` | Wave 2 |',
+            '',
+            '**4. 治理红线自检（Kickoff 结束前勾选）**',
+            '- [ ] 所有子单均控制在 `S` / `M` / `L`（≤ 5 人日），无超巨型黑盒单',
+            '- [ ] 单张 `Design Task` 下 `Sub-task` 严格 **≤ 5 个**；需独立交付研发的子项均已升级为 `Design Task`',
+            '- [ ] 仅 **Wave 1** 子单放行进 `Ready`，Wave 2 及后续子单全部保留在 `Backlog`',
+            '- [ ] 上下游存在强依赖的子单已用 `Linked Issues` 标注 `blocks`，避免提前盲画返工',
+            '- [ ] 后续中途新增的需求变更必须留痕评论，明确是**置换原单**还是**拆入 V2 新 Epic**'
+          ].join('\n')
         }
       };
 
@@ -3738,22 +4218,22 @@
           gate: 'PM 提单 DoR 达标率 ≥ 80%；全员对字段与流转零困惑。'
         },
         {
-          id: 3, label: '第 3 周', title: '打通走查与自动化', tag: 'W3',
+          id: 3, label: '第 3 周', title: '走查、自动化与大单试水', tag: 'W3',
           actions: [
-            '跑通 <span class="inline-code">Handoff &amp; Design QA</span> 研发协同，启用 <strong>模板 B</strong> 与 <span class="inline-code">Linked Issues</span>；',
-            '补齐全部 <strong>5 条高 ROI Automation</strong>（含规则 3 交付通知、规则 5 晨会汇总预警）；',
-            '在群内用 <strong>模板 C</strong> 处理至少 1 次真实插单置换。'
+            '跑通 <span class="inline-code">Handoff &amp; Design QA</span>，启用 <strong>模板 B</strong> 与 <span class="inline-code">Linked Issues</span>；',
+            '补齐规则 <strong>3 / 5</strong>，并在首个大型改版中用 <strong>模板 D</strong> + Wave Gating + 规则 <strong>6 / 7 / 8</strong> 试水；',
+            '用 <strong>模板 C</strong> 处理至少 1 次真实插单置换。'
           ],
-          gate: '交付单 100% 含唯一 Figma Link；插单开始有书面置换而非私下硬塞。'
+          gate: '交付单 100% 含唯一 Figma Link；大需求无 Sub-task 爆炸且仅 Wave 1 进 Ready。'
         },
         {
           id: 4, label: '第 4 周', title: '度量固化与全量推广', tag: 'W4',
           actions: [
-            '跑通 5 项核心指标视图（<span data-bind-inline="report">Control Chart / Cycle time report</span> + CFD + JQL）；',
-            '开 30 min 总结会，定稿《团队一页纸速查卡》；',
+            '跑通 5 项日常指标 + 2 项大项目指标视图（<span data-bind-inline="report">Control Chart / Cycle time report</span> + CFD + JQL）；',
+            '开 30 min 总结会，定稿《10 条一页纸速查卡》；',
             '向其余业务线开放统一提单入口，固定每周节奏。'
           ],
-          gate: '看板成为<strong>唯一真相源</strong>（问进度只需发链接）；团队体感“比以前更少被打断”。'
+          gate: '看板成为<strong>唯一真相源</strong>；团队体感“更少被打断、大项目进度透明”。'
         }
       ];
 
@@ -3775,11 +4255,12 @@
         { num: '6', key: '唯一稿件', val: '终稿只认 `Figma Link` 精确锚点 + `Ready for dev`，严禁群发多版本链接。' },
         { num: '7', key: '视觉走查', val: '按模板 B 一次汇总问题，阻塞级建关联 `Design Bug`，细节打包序号评论。' },
         { num: '8', key: '取消隔离', val: '不做需求转 `已取消 (Cancelled)`（Won\'t Do / Duplicate），绝不混入 Done。' },
-        { num: '9', key: '核心底线', val: '设计师每日操作 Jira ≤ 3 分钟；指标只看系统瓶颈，绝不排名个人绩效。' }
+        { num: '9', key: '核心底线', val: '设计师每日操作 Jira ≤ 3 分钟；指标只看系统瓶颈，绝不排名个人绩效。' },
+        { num: '10', key: '大需求拆单红线', val: '超 L（>5天/≥3模块/≥2人）必建 `Epic` + 多个 `Design Task`（用原生 `Parent` 挂载，关联研发大单），`Sub-task` 严控 ≤5 个/单；只放行近期 Wave 1 进 `Ready`，其余留 `Backlog`；度量严格只算 `Design Task` 与 `Design Bug`。' }
       ];
 
       var CHEATSHEET_PLAINTEXT = [
-        '【UI/UX × 产品研发 Jira 极简协同公约（MVP）】',
+        '【UI/UX × 产品研发 Jira 极简协同公约（MVP v2）】',
         '1. 唯一入口：所有正式设计需求统一提单进 `待排期 (Backlog)`，口头/群聊不算排期。',
         '2. 准入门槛：提单填齐 6 项 DoR + 模板 A（5 项），信息不全不进 `待设计 (Ready)`。',
         '3. 唯一状态：6 态看板（待排期 → 待设计 → 设计中 → 评审中 → 交付与走查 → 已完成）。',
@@ -3788,7 +4269,8 @@
         '6. 唯一稿件：终稿只认 `Figma Link` 精确锚点 + `Ready for dev`，严禁群发多版本链接。',
         '7. 视觉走查：按模板 B 一次汇总问题，阻塞级建关联 `Design Bug`，细节打包序号评论。',
         '8. 取消隔离：不做需求转 `已取消 (Cancelled)`（Won\'t Do / Duplicate），绝不混入 Done。',
-        '9. 核心底线：设计师每日操作 Jira ≤ 3 分钟；指标只看系统瓶颈，绝不排名个人绩效。'
+        '9. 核心底线：设计师每日操作 Jira ≤ 3 分钟；指标只看系统瓶颈，绝不排名个人绩效。',
+        '10. 大需求拆单红线：超 L（>5天/≥3模块/≥2人）必建 `Epic` + 多个 `Design Task`（用原生 `Parent` 挂载，关联研发大单），`Sub-task` 严控 ≤5 个/单；只放行近期 Wave 1 进 `Ready`，其余留 `Backlog`；度量严格只算 `Design Task` 与 `Design Bug`。'
       ].join('\n');
 
       /* =====================================================================
@@ -3811,6 +4293,8 @@
         raciRole: 'all',
         activeTemplate: 'A',
         activeWeek: 1,
+        epicArch: 'recommended',
+        epicWaveFilter: 'all',
         openIssueKey: null,
         cmdOpen: false,
         cmdIndex: 0,
@@ -3996,6 +4480,9 @@
 
         var prioCap = document.getElementById('priority-map-caption');
         if (prioCap) prioCap.textContent = 'Priority 映射（' + cfg.labelShort + '）：' + cfg.priorityFieldDesc;
+
+        var epicFocusEl = document.getElementById('epic-mode-focus-hint');
+        if (epicFocusEl) epicFocusEl.textContent = cfg.epicFocusHint;
 
         var csFoot = document.getElementById('cs-mode-foot');
         if (csFoot) csFoot.textContent = cfg.csFoot;
@@ -4477,19 +4964,19 @@
             health: '<strong>解读：</strong>色带持续变厚 = 进水大于出水，须在分诊会裁剪需求或将过期单转 "Cancelled"。',
             note: '',
             queries: [
-              { label: '超 7 天积压预警 JQL', code: 'project = DES AND status = "Backlog" AND created <= -7d ORDER BY priority ASC, created ASC' }
+              { label: '超 7 天积压预警 JQL（排除 Epic / Sub-task）', code: 'project = DES AND issuetype in ("Design Task", "Design Bug") AND status = "Backlog" AND created <= -7d ORDER BY priority ASC, created ASC' }
             ]
           },
           {
             num: '3',
             name: '阻塞占比（Blocked Ratio）',
             tag: '分子 ÷ 分母',
-            desc: '活跃在制单中正被外部因素卡住的比例。',
+            desc: '活跃在制单中正被外部因素卡住的比例（严格排除 Epic / Sub-task 防重复计数）。',
             health: '<strong>健康线：&lt; 10%–15%</strong>；偏高时重点排查 PRD 反复、等决策或上游接口/文案。',
             note: '',
             queries: [
-              { label: '分子（活跃标旗单）', code: 'project = DES AND status in ("Ready", "In Progress", "In Review", "Handoff & Design QA") AND "Flagged" = Impediment' },
-              { label: '分母（活跃在制单）', code: 'project = DES AND status in ("Ready", "In Progress", "In Review", "Handoff & Design QA")' },
+              { label: '分子（活跃标旗单）', code: 'project = DES AND issuetype in ("Design Task", "Design Bug") AND status in ("Ready", "In Progress", "In Review", "Handoff & Design QA") AND "Flagged" = Impediment' },
+              { label: '分母（活跃在制单）', code: 'project = DES AND issuetype in ("Design Task", "Design Bug") AND status in ("Ready", "In Progress", "In Review", "Handoff & Design QA")' },
               { label: '超 2 天未更新告警', code: 'project = DES AND statusCategory != Done AND "Flagged" = Impediment AND updated <= -2d' }
             ]
           },
@@ -4617,16 +5104,21 @@
           { group: '视图导航', label: '团队实操与模板', hint: '4', run: function () { switchView('playbook'); } },
           { group: '视图导航', label: '效能度量与 4 周落地', hint: '5', run: function () { switchView('metrics'); } },
           { group: '视图导航', label: '一页纸速查卡', hint: '6', run: function () { switchView('cheatsheet'); } },
+          { group: '视图导航', label: '长篇故事与大单治理', hint: '7', run: function () { switchView('epics'); } },
 
           { group: '模板直达', label: '打开模板 A：PM 极简 5 项设计提单模板', hint: '模板 A', run: function () { state.activeTemplate = 'A'; renderTemplate(); switchView('playbook'); } },
           { group: '模板直达', label: '打开模板 B：设计交付与视觉走查 Checklist', hint: '模板 B', run: function () { state.activeTemplate = 'B'; renderTemplate(); switchView('playbook'); } },
           { group: '模板直达', label: '打开模板 C：紧急插单与需求变更协议', hint: '模板 C', run: function () { state.activeTemplate = 'C'; renderTemplate(); switchView('playbook'); } },
+          { group: '模板直达', label: '打开模板 D：长篇故事 Epic 拆单蓝图', hint: '模板 D', run: function () { state.activeTemplate = 'D'; renderTemplate(); switchView('playbook'); } },
 
           { group: '复制 JQL（随模式联动）', label: '当前阻塞 (Blocked)', hint: '复制 JQL', run: function () { copyText('"Flagged" = Impediment AND statusCategory != Done', '阻塞过滤器 JQL'); } },
           { group: '复制 JQL（随模式联动）', label: '高优与插单 (P0 & Insert)', hint: '复制 JQL', run: function () { copyText('(' + cfg.priorityJqlClause + ' OR labels = "插单") AND statusCategory != Done', '高优与插单 JQL'); } },
           { group: '复制 JQL（随模式联动）', label: '待走查 / 交付中 (Design QA)', hint: '复制 JQL', run: function () { copyText('(status = "Handoff & Design QA" OR labels = "需走查") AND statusCategory != Done', '待走查 JQL'); } },
           { group: '复制 JQL（随模式联动）', label: '近 30 天已完成单池（Cycle Time）', hint: '复制 JQL', run: function () { copyText('project = DES AND issuetype in ("Design Task", "Design Bug") AND status = "Done" AND statusCategoryChangedDate >= -30d', 'Cycle Time JQL'); } },
-          { group: '复制 JQL（随模式联动）', label: '插单挤压度观察（30天）', hint: '复制 JQL', run: function () { copyText('project = DES AND labels = "插单" AND created >= -30d', '插单挤压度 JQL'); } },
+          { group: '复制 JQL（随模式联动）', label: '单 Epic 聚焦（parent = DES-200）', hint: '复制 JQL', run: function () { copyText('parent = DES-200 AND statusCategory != Done', '单 Epic 聚焦 JQL'); } },
+          { group: '复制 JQL（随模式联动）', label: '全部大项目活跃子单（parent is not EMPTY）', hint: '复制 JQL', run: function () { copyText('issuetype in ("Design Task", "Design Bug") AND parent is not EMPTY AND statusCategory != Done', '大项目活跃子单 JQL'); } },
+          { group: '复制 JQL（随模式联动）', label: 'Sub-task 阻塞穿透（跨双模式）', hint: '复制 JQL', run: function () { copyText('project = DES AND issuetype in (subTaskIssueTypes()) AND "Flagged" = Impediment AND statusCategory != Done', 'Sub-task 阻塞穿透 JQL'); } },
+          { group: '复制 JQL（随模式联动）', label: '插单挤压度观察（30天）', hint: '复制 JQL', run: function () { copyText('project = DES AND issuetype in ("Design Task", "Design Bug") AND labels = "插单" AND created >= -30d', '插单挤压度 JQL'); } },
 
           { group: '快捷动作', label: '切换 Jira 模式（Team / Company）', hint: cfg.id === 'team' ? '→ Company' : '→ Team', run: function () { applyMode(state.mode === 'team' ? 'company' : 'team', true); } },
           { group: '快捷动作', label: '切换浅色 / 暗色主题', hint: state.theme === 'dark' ? '→ Light' : '→ Dark', run: function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark'); } },
@@ -4700,6 +5192,333 @@
         var it = state.cmdItems[idx];
         closeCmd();
         if (it && typeof it.run === 'function') it.run();
+      }
+
+      /* =====================================================================
+         View 7: Epic & Multi-Child Governance Simulator
+         ===================================================================== */
+      var EPIC_STATUS_OPTS = ['Backlog', 'Ready', 'In Progress', 'In Review', 'Handoff & Design QA', 'Done', 'Cancelled'];
+
+      var EPIC_AUTOMATIONS = [
+        {
+          num: '规则 6', tag: '启动大项目上线', title: '子单开工自动唤醒父 Epic 进入 In Progress',
+          trigger: 'Issue transitioned（To: "In Progress"）',
+          condition: 'Issue Type is Design Task / Design Bug + Related issues condition → Parent → Matches JQL',
+          branch: 'Branch rule / related issues → Parent（二次校验 Epic 且仍在 Backlog/Ready）',
+          action: 'Transition issue → In Progress（可选评论记录唤醒子单）',
+          snippets: [
+            { label: 'Parent JQL Condition', code: 'issuetype = Epic AND status in ("Backlog", "Ready")' }
+          ]
+        },
+        {
+          num: '规则 7', tag: '防误关 + 防竞态', title: '子单全部终结时提醒闭环 Epic（含全取消保护）',
+          trigger: 'Issue transitioned（To: "Done", "Cancelled"）+ Pre-action: Re-fetch issue data',
+          condition: 'Related issues condition → Parent → issuetype = Epic AND statusCategory != Done',
+          branch: 'Branch → Parent + Action 0: Re-fetch issue data + Children All match specified JQL: statusCategory = Done',
+          action: 'MVP 推荐评论 @Epic Assignee（未指派则 @固定 Lead）：确认无后续 Wave 后手动转 Done；全取消须转 Cancelled',
+          snippets: [
+            { label: 'Children Match JQL（同时覆盖 Done 与 Cancelled）', code: 'statusCategory = Done' },
+            { label: '全取消防误标补充条件（若进阶改自动关单）', code: 'Children → Some match specified JQL → status = "Done"' },
+            { label: '评论 Smart Value 模板', code: '[~accountid:{{issue.assignee.accountId}}] 本 Epic 当前所有挂载子单均已进入终态（Done / Cancelled）。请确认：① 是否还有未拆分的后续 Wave 2 需求？② 若确认收尾，请手动转 Done（若全部子单为 Cancelled，请转 Cancelled 而非 Done）。' }
+          ]
+        },
+        {
+          num: '规则 8', tag: '阻塞向上穿透', title: 'Sub-task 标旗 Flagged 自动评论告警父 Design Task',
+          trigger: 'Field value changed → Field: Flagged（Any change）',
+          condition: 'Issue Type equals 子任务类型（Company: Sub-task / Team: Subtask）+ Flagged is not empty',
+          branch: 'Branch rule / related issues → Parent（指向父 Design Task）',
+          action: 'Comment on issue（写入父单提醒 @Assignee，默认不自动给父单标旗防误报）',
+          snippets: [
+            { label: '评论 Smart Value 模板', code: '[~accountid:{{issue.assignee.accountId}}] 旗下子任务 {{triggerIssue.key}}（{{triggerIssue.summary}}）已标记阻塞（Flagged = Impediment），请查看原因并评估协调解阻或为父单同步标旗！' }
+          ]
+        }
+      ];
+
+      function createEpicInitialData() {
+        return {
+          epicStatus: 'Ready',
+          tasks: [
+            {
+              key: 'DES-201', wave: 'W1', title: '0→1 核心流程与关键屏视觉定调', size: 'M', assignee: 'LW',
+              status: 'Ready', flagged: false, dim: '阶段 / 功能域', blocks: 'blocks DES-202',
+              subtasks: [
+                { key: 'DES-201-1', title: '动效参数验证与过渡曲线确认', flagged: true },
+                { key: 'DES-201-2', title: '复杂交互走查 Checklist', flagged: false }
+              ]
+            },
+            {
+              key: 'DES-202', wave: 'W1', title: '购物车与凑单页高保真交付', size: 'L', assignee: 'ZN',
+              status: 'Ready', flagged: false, dim: '功能域', blocks: 'is blocked by DES-201',
+              subtasks: [
+                { key: 'DES-202-1', title: '极值长商品名截断校验', flagged: false }
+              ]
+            },
+            {
+              key: 'DES-203', wave: 'W1', title: '订单确认与优惠券选择交互', size: 'M', assignee: 'SY',
+              status: 'Done', flagged: false, dim: '功能域', blocks: 'blocks DEV-881',
+              subtasks: []
+            },
+            {
+              key: 'DES-204', wave: 'W2', title: '[W2] 发票抬头与售后异常兜底', size: 'M', assignee: '待分诊',
+              status: 'Backlog', flagged: false, dim: 'Wave 2 储备', blocks: 'Wave Gating 暂留池中',
+              subtasks: []
+            },
+            {
+              key: 'DES-205', wave: 'W2', title: '[W2] 支付结果多端适配延展', size: 'S', assignee: '待分诊',
+              status: 'Backlog', flagged: false, dim: 'Wave 2 储备', blocks: '待 Wave 1 ≥70% 放行',
+              subtasks: []
+            }
+          ]
+        };
+      }
+
+      var epicSimData = createEpicInitialData();
+
+      function renderEpicSimulator() {
+        var root = document.getElementById('epic-simulator-root');
+        var ctrl = document.getElementById('epic-sim-controls');
+        if (!root) return;
+
+        // Sync arch tabs
+        var atabs = document.querySelectorAll('#epic-arch-tabs .tab-btn');
+        for (var i = 0; i < atabs.length; i++) {
+          var act = atabs[i].getAttribute('data-arch') === state.epicArch;
+          atabs[i].classList.toggle('active', act);
+          atabs[i].setAttribute('aria-selected', act ? 'true' : 'false');
+        }
+        if (ctrl) ctrl.style.display = state.epicArch === 'recommended' ? 'flex' : 'none';
+
+        if (state.epicArch === 'antipattern') {
+          root.innerHTML =
+            '<div class="anti-mock">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+                '<div><strong style="color:var(--st-danger);font-size:14px;">反模式：1 张巨型 Design Task 塞进 18 个 Sub-task（WIP 假象 · 进度黑盒）</strong>' +
+                '<p style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;">看板上永远只看到 <span class="inline-code">DES-200</span> 占 <strong>1 个 WIP</strong> 死挂在 <span class="inline-code">In Progress</span> 三周不动；子任务深埋折叠区，研发无法按模块提前开工。</p></div>' +
+                '<span class="pill pill-danger">WIP 严重失真 · 1 / 18</span>' +
+              '</div>' +
+              '<div class="anti-chip-wall">' +
+                '<span class="anti-chip">Sub-01 购物车线框</span><span class="anti-chip">Sub-02 购物车视觉</span><span class="anti-chip">Sub-03 凑单弹窗</span>' +
+                '<span class="anti-chip">Sub-04 改按钮圆角</span><span class="anti-chip">Sub-05 导切图</span><span class="anti-chip buried">Sub-06 动效验证 [Flagged 埋没5天!]</span>' +
+                '<span class="anti-chip">Sub-07 优惠券初稿</span><span class="anti-chip">Sub-08 优惠券改稿</span><span class="anti-chip">Sub-09 发票Web</span>' +
+                '<span class="anti-chip">Sub-10 发票H5</span><span class="anti-chip">Sub-11 收银台</span><span class="anti-chip">Sub-12 异常空态</span>' +
+                '<span class="anti-chip">Sub-13 支付成功</span><span class="anti-chip">Sub-14 失败重试</span><span class="anti-chip">Sub-15 深色适配</span>' +
+                '<span class="anti-chip">Sub-16 多语言</span><span class="anti-chip">Sub-17 走查A</span><span class="anti-chip">Sub-18 走查B</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="table-wrap"><table class="data-table"><thead><tr><th style="width:20%">对比维度</th><th style="width:40%">推荐：三层架构（Epic → Design Task → ≤5 Sub-task）</th><th style="width:40%">反模式：1 巨型卡 + 15–30 Sub-task</th></tr></thead><tbody>' +
+              '<tr><td><strong>看板可读性与进度</strong></td><td>每张业务子单独立推进，Timeline 与 Epic 进度条精准反映完成率</td><td>主卡几周不动在 In Progress，看不出做到 10% 还是 90%</td></tr>' +
+              '<tr><td><strong>WIP 负荷真实性</strong></td><td>WIP 精确按 Design Task / Design Bug 计数，一眼识别过载</td><td>父单只占 1 个 WIP，背后藏着 20 件活，WIP 保护彻底失效</td></tr>' +
+              '<tr><td><strong>独立评审与交付</strong></td><td>不同子模块可按 Wave 独立评审、Ready for dev 与关联研发 Story</td><td>须等 20 个子项全完才能交开发，上游被下游拖死、批量返工</td></tr>' +
+              '<tr><td><strong>度量指标准确性</strong></td><td>Cycle Time、打回率、走查通过率按真实交付单元统计，数据可信</td><td>父单周期畸长、子任务微碎拉低均值，指标失去预测价值</td></tr>' +
+              '<tr><td><strong>阻塞暴露能力</strong></td><td>关键子单 Flagged 独立显影；子任务标旗经规则 8 向上告警</td><td>子任务深埋折叠区卡死 5 天，父单看起来“一切正常”</td></tr>' +
+              '<tr><td><strong>设计师维护成本</strong></td><td>普通单只管 1 卡；大需求每人只维护名下 1–2 张 Design Task</td><td>每次更新都要点开父单翻找十几个子任务，突破 3 分钟底线</td></tr>' +
+            '</tbody></table></div>';
+          return;
+        }
+
+        // Compute Epic progress & live Rules 6 / 7 / 8 triggers
+        var tasks = epicSimData.tasks;
+        var doneCount = tasks.filter(function (t) { return t.status === 'Done'; }).length;
+        var cancelCount = tasks.filter(function (t) { return t.status === 'Cancelled'; }).length;
+        var activeDenom = tasks.length - cancelCount;
+        var pct = activeDenom > 0 ? Math.round((doneCount / activeDenom) * 100) : 0;
+        var allTerminal = tasks.every(function (t) { return t.status === 'Done' || t.status === 'Cancelled'; });
+        var anyInProgress = tasks.some(function (t) { return t.status === 'In Progress'; });
+        var flaggedSubs = [];
+        tasks.forEach(function (t) {
+          t.subtasks.forEach(function (st) {
+            if (st.flagged) flaggedSubs.push({ parent: t.key, assignee: t.assignee, sub: st });
+          });
+        });
+
+        // Rule 6 automatic wake-up simulation
+        var r6Triggered = false;
+        if (anyInProgress && (epicSimData.epicStatus === 'Backlog' || epicSimData.epicStatus === 'Ready')) {
+          epicSimData.epicStatus = 'In Progress';
+          r6Triggered = true;
+        }
+
+        var alerts = '';
+        if (r6Triggered || (epicSimData.epicStatus === 'In Progress' && anyInProgress)) {
+          alerts += '<div class="rule-alert r6"><span class="pill pill-neutral mono" style="border-color:rgba(242,201,76,0.45);color:var(--st-progress);">规则 6</span><div><strong>自动唤醒 Epic → In Progress：</strong>检测到已有子单进入 <span class="inline-code">In Progress</span>，父容器 <span class="inline-code">DES-200</span> 已自动流转至 <strong>In Progress</strong>（无需人工维护容器状态）。</div></div>';
+        }
+        if (allTerminal) {
+          if (doneCount === 0) {
+            alerts += '<div class="rule-alert r7-cancel"><span class="pill pill-backlog mono">规则 7 · 全取消防护</span><div><strong>全部子单均为 Cancelled（0 张 Done）：</strong>已拦截盲目自动标为已完成！请 Design Lead 将 <span class="inline-code">DES-200</span> 转 <strong>Cancelled</strong>（Won\'t Do），避免污染吞吐率。</div></div>';
+          } else {
+            alerts += '<div class="rule-alert r7"><span class="pill pill-done mono">规则 7</span><div><strong>全部子单已进入终态（Done: ' + doneCount + ' / Cancelled: ' + cancelCount + '）：</strong>已评论提醒 <span class="inline-code">@Design Lead</span> 确认无后续 Wave 需求后闭环 <span class="inline-code">DES-200</span> → <strong>Done</strong>。</div></div>';
+          }
+        }
+        if (flaggedSubs.length) {
+          var subListTxt = flaggedSubs.map(function (f) { return f.sub.key + ' → 父单 ' + f.parent + ' (@' + f.assignee + ')'; }).join('；');
+          alerts += '<div class="rule-alert r8"><span class="pill pill-danger mono">规则 8</span><div><strong>Sub-task 阻塞向上穿透告警（' + flaggedSubs.length + ' 项）：</strong>' + esc(subListTxt) + '。已在对应父 <span class="inline-code">Design Task</span> 评论告警，避免子任务卡死父单隐身。</div></div>';
+        }
+
+        // Filter wave pills sync
+        var wbtns = document.querySelectorAll('#epic-wave-filters .qf-btn');
+        for (var k = 0; k < wbtns.length; k++) {
+          wbtns[k].classList.toggle('active', wbtns[k].getAttribute('data-ewave') === state.epicWaveFilter);
+        }
+
+        var visibleTasks = tasks.filter(function (t) {
+          if (state.epicWaveFilter === 'W1') return t.wave === 'W1';
+          if (state.epicWaveFilter === 'W2') return t.wave === 'W2';
+          if (state.epicWaveFilter === 'blocked') return t.flagged || t.subtasks.some(function (s) { return s.flagged; });
+          return true;
+        });
+
+        var tasksHtml = visibleTasks.length ? visibleTasks.map(function (t) {
+          var hasSubFlag = t.subtasks.some(function (s) { return s.flagged; });
+          var opts = EPIC_STATUS_OPTS.map(function (st) {
+            return '<option value="' + esc(st) + '"' + (t.status === st ? ' selected' : '') + '>' + esc(st) + '</option>';
+          }).join('');
+          var subsHtml = t.subtasks.length ? '<div class="tree-sub-list">' +
+            '<div class="mono" style="font-size:10.5px;color:var(--text-muted);">Sub-task 原子协作层（' + t.subtasks.length + ' / 5 硬红线）</div>' +
+            t.subtasks.map(function (st) {
+              return '<div class="tree-sub-row' + (st.flagged ? ' flagged' : '') + '">' +
+                '<span style="display:flex;align-items:center;gap:6px;"><span class="mono" style="font-size:11px;color:var(--text-muted);">' + esc(st.key) + '</span><span>' + esc(st.title) + '</span>' + (st.flagged ? '<span class="flag-chip">Impediment</span>' : '') + '</span>' +
+                '<button class="btn btn-sm' + (st.flagged ? ' btn-primary' : '') + '" type="button" data-sub-flag="' + esc(t.key + ':' + st.key) + '">' + (st.flagged ? '摘除 Flag' : '模拟标旗') + '</button>' +
+              '</div>';
+            }).join('') + '</div>' : '';
+
+          return '<div class="tree-task' + (hasSubFlag ? ' has-sub-flag' : '') + (t.flagged ? ' is-blocked' : '') + '">' +
+            '<div class="tree-task-head">' +
+              '<div class="tree-task-left">' +
+                '<span class="pill ' + (t.wave === 'W1' ? 'pill-accent' : 'pill-backlog') + ' mono">' + esc(t.wave) + '</span>' +
+                '<span class="mono" style="font-size:12px;color:var(--text-muted);">' + esc(t.key) + '</span>' +
+                '<strong style="font-size:13.5px;">' + esc(t.title) + '</strong>' +
+                '<span class="size-badge">' + esc(t.size) + '</span>' +
+                '<span class="pill pill-neutral" style="font-size:11px;">' + esc(t.blocks) + '</span>' +
+                (t.flagged ? '<span class="flag-chip">父单阻塞</span>' : '') +
+              '</div>' +
+              '<div class="tree-task-controls">' +
+                '<span class="mono" style="font-size:11px;color:var(--text-muted);">@' + esc(t.assignee) + '</span>' +
+                '<select class="status-select" data-task-status="' + esc(t.key) + '" aria-label="切换 ' + esc(t.key) + ' 状态">' + opts + '</select>' +
+                '<button class="btn btn-sm" type="button" data-task-flag="' + esc(t.key) + '">' + (t.flagged ? '摘旗' : '标旗') + '</button>' +
+              '</div>' +
+            '</div>' +
+            subsHtml +
+          '</div>';
+        }).join('') : '<div class="kanban-empty" style="padding:24px;">当前筛选下无匹配子单（可切换“全部”查看）</div>';
+
+        root.innerHTML =
+          '<div class="epic-container">' +
+            '<div class="epic-head">' +
+              '<div>' +
+                '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">' +
+                  '<span class="pill pill-neutral mono">镜像关联：PROD-88 ↔ DES-200</span>' +
+                  '<span class="pill pill-accent mono">Epic 状态：' + esc(epicSimData.epicStatus) + '</span>' +
+                  '<span class="mono" style="font-size:11px;color:var(--text-muted);">Figma Link: 00 Cover &amp; Index</span>' +
+                '</div>' +
+                '<h3 style="font-size:16px;">DES-200 · V3.0 结账改版（原生 Parent 聚合演示）</h3>' +
+              '</div>' +
+              '<span class="mono" style="font-size:12px;color:var(--text-secondary);">Done: ' + doneCount + ' / 有效总数: ' + activeDenom + (cancelCount ? '（已排除 Cancelled: ' + cancelCount + '）' : '') + '</span>' +
+            '</div>' +
+            '<div class="epic-prog-row">' +
+              '<div class="epic-prog-track" aria-label="DES-200 进度条"><div class="epic-prog-fill" style="width:' + pct + '%;"></div></div>' +
+              '<strong class="mono" style="font-size:14px;color:var(--st-done);">' + pct + '%</strong>' +
+            '</div>' +
+          '</div>' +
+          (alerts ? '<div class="rule-alert-stack">' + alerts + '</div>' : '') +
+          '<div class="tree-list">' + tasksHtml + '</div>';
+
+        // Bind simulator interactions
+        var selects = root.querySelectorAll('[data-task-status]');
+        for (var s = 0; s < selects.length; s++) {
+          selects[s].addEventListener('change', function () {
+            var k = this.getAttribute('data-task-status');
+            var next = this.value;
+            var tk = epicSimData.tasks.filter(function (x) { return x.key === k; })[0];
+            if (tk) {
+              tk.status = next;
+              renderEpicSimulator();
+              showToast(k + ' 状态已切为 ' + next);
+            }
+          });
+        }
+        var tflags = root.querySelectorAll('[data-task-flag]');
+        for (var f = 0; f < tflags.length; f++) {
+          tflags[f].addEventListener('click', function () {
+            var k = this.getAttribute('data-task-flag');
+            var tk = epicSimData.tasks.filter(function (x) { return x.key === k; })[0];
+            if (tk) {
+              tk.flagged = !tk.flagged;
+              renderEpicSimulator();
+            }
+          });
+        }
+        var sflags = root.querySelectorAll('[data-sub-flag]');
+        for (var sf = 0; sf < sflags.length; sf++) {
+          sflags[sf].addEventListener('click', function () {
+            var parts = this.getAttribute('data-sub-flag').split(':');
+            var tk = epicSimData.tasks.filter(function (x) { return x.key === parts[0]; })[0];
+            if (!tk) return;
+            var sub = tk.subtasks.filter(function (x) { return x.key === parts[1]; })[0];
+            if (sub) {
+              sub.flagged = !sub.flagged;
+              renderEpicSimulator();
+              showToast(sub.flagged ? sub.key + ' 已标旗（触发规则 8 告警父单）' : sub.key + ' 已摘旗');
+            }
+          });
+        }
+      }
+
+      function renderEpicAutomations() {
+        var wrap = document.getElementById('epic-automation-list');
+        if (!wrap) return;
+        wrap.innerHTML = EPIC_AUTOMATIONS.map(function (a) {
+          var ex = a.snippets.map(function (sn) {
+            return '<div><div class="auto-extra-label">' + esc(sn.label) + '</div>' +
+              '<div class="code-line"><code>' + esc(sn.code) + '</code>' +
+              '<button class="copy-btn" type="button" data-copy-text="' + esc(sn.code) + '">复制</button></div></div>';
+          }).join('');
+          return '<article class="auto-card">' +
+            '<div class="auto-head"><div class="auto-title"><span class="auto-num">' + esc(a.num) + '</span><span>' + esc(a.title) + '</span></div>' +
+            '<span class="pill pill-info">' + esc(a.tag) + '</span></div>' +
+            '<div class="pipeline-4">' +
+              '<div class="pipe-step"><div class="pipe-k">Trigger</div>' + esc(a.trigger) + '</div>' +
+              '<div class="pipe-arrow" aria-hidden="true">→</div>' +
+              '<div class="pipe-step"><div class="pipe-k">Condition</div>' + esc(a.condition) + '</div>' +
+              '<div class="pipe-arrow" aria-hidden="true">→</div>' +
+              '<div class="pipe-step"><div class="pipe-k">Branch</div>' + esc(a.branch) + '</div>' +
+              '<div class="pipe-arrow" aria-hidden="true">→</div>' +
+              '<div class="pipe-step"><div class="pipe-k">Action</div>' + esc(a.action) + '</div>' +
+            '</div>' +
+            '<div class="auto-extras">' + ex + '</div></article>';
+        }).join('');
+      }
+
+      function renderEpicMetrics() {
+        var grid = document.getElementById('epic-metrics-grid');
+        if (!grid) return;
+        var items = [
+          {
+            num: '6', name: 'Epic 推进与阻塞穿透', tag: '现代 parent 语法',
+            desc: '大专项真实交付进度（① ÷ ②），并穿透定位“父单看似正常、子单或 Sub-task 已卡死”的隐性风险。注：parent = DES-200 不含孙层级 Sub-task。',
+            health: '<strong>解读：</strong>若 DES-200 长期停在 In Progress 且 ① 不增长，立刻用 ③④⑤ 定位卡点。',
+            qs: [
+              { label: '① 已完成直属子单（分子）', code: 'project = DES AND parent = DES-200 AND issuetype in ("Design Task", "Design Bug") AND status = "Done"' },
+              { label: '② 非取消直属子单总数（分母）', code: 'project = DES AND parent = DES-200 AND issuetype in ("Design Task", "Design Bug") AND status != "Cancelled"' },
+              { label: '④ 全局挂载 Epic 阻塞子单穿透', code: 'project = DES AND parent is not EMPTY AND issuetype in ("Design Task", "Design Bug") AND "Flagged" = Impediment AND statusCategory != Done' },
+              { label: '⑤ Sub-task 阻塞穿透（跨双模式通用）', code: 'project = DES AND issuetype in (subTaskIssueTypes()) AND "Flagged" = Impediment AND statusCategory != Done' }
+            ]
+          },
+          {
+            num: '7', name: 'Epic 范围蔓延观察（Scope Creep）', tag: '膨胀率公式',
+            desc: '衡量 Kickoff 锁完蓝图后是否不断暗塞新子单。公式：(当前非取消子单总数 - 模板 D 基线数) ÷ 基线数。',
+            health: '<strong>≤ 15%</strong> 正常补充｜<strong>15%–30%</strong> 确认顺延或裁剪｜<strong>&gt; 30%</strong> 需求失控，启用模板 C 置换或拆入 V2 新 Epic！',
+            qs: [
+              { label: '近 14 天中途新增挂载子单 JQL', code: 'project = DES AND parent = DES-200 AND issuetype in ("Design Task", "Design Bug") AND created >= -14d ORDER BY created DESC' }
+            ]
+          }
+        ];
+        grid.innerHTML = items.map(function (m) {
+          var qs = m.qs.map(function (q) {
+            return '<div><div class="metric-sub-label">' + esc(q.label) + '</div><div class="code-line"><code>' + esc(q.code) + '</code><button class="copy-btn" type="button" data-copy-text="' + esc(q.code) + '">复制</button></div></div>';
+          }).join('');
+          return '<article class="metric-card"><div class="metric-head"><div class="metric-name"><span class="auto-num">' + m.num + '</span><span>' + esc(m.name) + '</span><span class="pill pill-accent">' + esc(m.tag) + '</span></div>' +
+            '<div class="metric-val-desc">' + esc(m.desc) + '</div><div class="metric-health">' + m.health + '</div></div><div class="metric-body">' + qs + '</div></article>';
+        }).join('');
       }
 
       /* =====================================================================
@@ -4814,10 +5633,35 @@
 
         // Cheat sheet buttons
         document.getElementById('cs-copy-btn').addEventListener('click', function () {
-          copyText(CHEATSHEET_PLAINTEXT, '一页纸协同公约纯文本', this);
+          copyText(CHEATSHEET_PLAINTEXT, '一页纸协同公约纯文本（10 条）', this);
         });
         document.getElementById('cs-print-btn').addEventListener('click', function () {
           window.print();
+        });
+
+        // View 7: Epic simulator controls
+        var archTabs = document.querySelectorAll('#epic-arch-tabs .tab-btn');
+        for (var a = 0; a < archTabs.length; a++) {
+          archTabs[a].addEventListener('click', function () {
+            state.epicArch = this.getAttribute('data-arch');
+            renderEpicSimulator();
+          });
+        }
+        var ewBtns = document.querySelectorAll('#epic-wave-filters .qf-btn');
+        for (var e = 0; e < ewBtns.length; e++) {
+          ewBtns[e].addEventListener('click', function () {
+            state.epicWaveFilter = this.getAttribute('data-ewave');
+            renderEpicSimulator();
+          });
+        }
+        document.getElementById('epic-reset-btn').addEventListener('click', function () {
+          epicSimData = createEpicInitialData();
+          state.epicWaveFilter = 'all';
+          renderEpicSimulator();
+          showToast('已重置 DES-200 演示状态');
+        });
+        document.getElementById('epic-copy-tpld-btn').addEventListener('click', function () {
+          copyText(TEMPLATES.D.text, '模板 D · Epic 拆单蓝图', this);
         });
 
         // Delegated copy buttons (for automations & metrics)
@@ -4886,7 +5730,7 @@
             return;
           }
 
-          var map = { '1': 'overview', '2': 'board', '3': 'workflow', '4': 'playbook', '5': 'metrics', '6': 'cheatsheet' };
+          var map = { '1': 'overview', '2': 'board', '3': 'workflow', '4': 'playbook', '5': 'metrics', '6': 'cheatsheet', '7': 'epics' };
           if (map[ev.key]) {
             switchView(map[ev.key]);
           }
@@ -4906,6 +5750,11 @@
         renderTemplate();
         renderPrinciples();
         renderCheatSheet();
+        renderEpicSimulator();
+        renderEpicAutomations();
+        renderEpicMetrics();
+        var tpldPre = document.getElementById('epic-tpld-pre');
+        if (tpldPre) tpldPre.textContent = TEMPLATES.D.text;
         applyMode(state.mode, false);
         bindEvents();
       }
