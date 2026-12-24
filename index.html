@@ -2697,6 +2697,50 @@
             </div>
           </div>
 
+          <!-- Icebox 3-Way Boundary & Blue-Category Pitfall -->
+          <div class="card card-tight" style="margin-top:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+              <strong style="font-size:13px;">三类非主干态边界：<span class="inline-code">Flagged</span> vs <span class="inline-code">Icebox</span> 冷冻池 vs <span class="inline-code">Cancelled</span></strong>
+              <span class="pill pill-accent">未映射隐藏 · 绝不混用</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:18%">状态 / 标记</th>
+                    <th style="width:34%">适用场景</th>
+                    <th style="width:24%">看板位置</th>
+                    <th style="width:24%">治理节奏</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="inline-code">Flagged</span> 标旗</td>
+                    <td>短期外部阻塞（数小时~≤2 周可解），需求仍要交付</td>
+                    <td><strong>留在原列</strong>（黄底红旗）</td>
+                    <td>每日站会必追解阻人</td>
+                  </tr>
+                  <tr>
+                    <td><span class="inline-code">Icebox</span> 冷冻池</td>
+                    <td>暂缓 ≥2 周、恢复时间未定、但未来可能重启（含 Wave 3+ 储备）</td>
+                    <td><strong>未映射隐藏（Unmapped）</strong>，不进 6 列主看板</td>
+                    <td><strong>每月末 10 分钟扫池 + 90 天日落</strong></td>
+                  </tr>
+                  <tr>
+                    <td><span class="inline-code">Cancelled</span> 已取消</td>
+                    <td>明确永不做 / 废弃 / 重复单（如 <span class="inline-code">X-此單刪除</span>）</td>
+                    <td><strong>终态隐藏</strong>（Category = Done）</td>
+                    <td>彻底归档，永不混入 Done</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout callout-warn" style="margin-top:10px;margin-bottom:0;">
+              <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+              <div><strong>蓝色分类度量避坑：</strong>若既有项目将 <span class="inline-code">Icebox</span>（或站点名 <span class="inline-code">Icexbox</span>）的 Status Category 配成了蓝色 <span class="inline-code">In Progress</span>，只写 <span class="inline-code">statusCategory != Done</span> 会把躺了 200 天的冷冻单误算成活跃在制单 / 超长交付周期！所有活跃筛选器、阻塞占比与周期报表均须显式排除 <strong><span class="inline-code">AND status != "Icebox"</span></strong>。</div>
+            </div>
+          </div>
+
           <!-- ≤10 Core Fields Configuration Table -->
           <div class="section">
             <div class="section-head">
@@ -3071,6 +3115,22 @@
                 </div>
               </div>
             </div>
+
+            <!-- Icebox Freeze / Unfreeze / 90-Day Sunset Gate -->
+            <div class="card card-tight" style="margin-top:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                <strong style="font-size:13px;">异常 C：<span class="inline-code">Icebox</span> 冷冻池准入、复活与 90 天日落门禁</strong>
+                <span class="pill pill-accent">防垃圾堆 · 防直拖开工</span>
+              </div>
+              <div class="two-col" style="gap:10px;font-size:12.5px;color:var(--text-secondary);line-height:1.6;">
+                <div style="padding:8px 10px;border-radius:var(--radius-sm);background:var(--bg-shell);border:1px solid var(--border);">
+                  <strong style="color:var(--text-primary);">进池准入（PM / Design Lead）：</strong><br/>满足其一：① <span class="inline-code">Backlog</span> 躺满 &gt;30 天无排期；② 业务暂缓 ≥2 周且恢复日未定；③ 远期 Wave 3+ 储备。评论留 1 句「<strong>冷冻原因 + 预计复审月份</strong>」；<strong>严禁把确定废弃的垃圾单塞进 <span class="inline-code">Icebox</span></strong>（废弃单直接转 <span class="inline-code">Cancelled</span>）。
+                </div>
+                <div style="padding:8px 10px;border-radius:var(--radius-sm);background:var(--bg-shell);border:1px solid var(--border);">
+                  <strong style="color:var(--text-primary);">解冻复活 &amp; 90 天日落法则：</strong><br/><strong>严禁从 <span class="inline-code">Icebox</span> 直拖 <span class="inline-code">In Progress</span></strong>，必须退回 <span class="inline-code">Backlog</span> 重过 DoR 校验（防旧 PRD 过期）；连续 <strong>&gt;90 天</strong>无人认领则每月末扫池批量转 <span class="inline-code">Cancelled</span>。
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- RACI Matrix -->
@@ -3245,6 +3305,13 @@
                     <td>3m 看数、7m 挖 1 个系统卡点、5m 定 1 个动作 + 删 1 件废动作</td>
                     <td>看原生周期报表（<span data-bind="reportName">Cycle time report</span>）与 5 项核心指标，<strong>绝不点评个人排名</strong></td>
                   </tr>
+                  <tr>
+                    <td><strong>月末 <span class="inline-code">Icebox</span> 扫池</strong></td>
+                    <td>每月末 1 次，10 min</td>
+                    <td>Design Lead + PM</td>
+                    <td>唤醒重启需求、日落失效需求，防止冷冻池无限膨胀</td>
+                    <td>运行 <span class="inline-code">Icebox</span> 月度扫池 JQL：重启单退回 <span class="inline-code">Backlog</span> 重过 DoR；<strong>&gt;90 天无人认领批量转 <span class="inline-code">Cancelled</span></strong></td>
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -3319,6 +3386,29 @@
             <div style="margin-top:8px;font-size:12px;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span>提示：大项目专属度量（指标 6 Epic 推进与阻塞穿透、指标 7 范围蔓延观察）已整合在视图 7。</span>
               <button class="btn btn-sm" type="button" data-jump-view="epics">查看指标 6 &amp; 7</button>
+            </div>
+          </div>
+
+          <div class="card card-tight" style="margin-top:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
+              <strong style="font-size:13px;">附 2：<span class="inline-code">Icebox</span> 月度扫池与 90 天日落 JQL</strong>
+              <span class="pill pill-accent">活跃报表须加 status != "Icebox"</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div>
+                <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px;">月末全量扫池（按最久未更新排序）</div>
+                <div class="code-line">
+                  <code>project = DES AND issuetype in ("Design Task", "Design Bug") AND status = "Icebox" ORDER BY updated ASC</code>
+                  <button class="copy-btn" type="button" data-copy-text='project = DES AND issuetype in ("Design Task", "Design Bug") AND status = "Icebox" ORDER BY updated ASC'>复制</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px;">90 天日落候选（批量转 <span class="inline-code">Cancelled</span>）</div>
+                <div class="code-line">
+                  <code>project = DES AND issuetype in ("Design Task", "Design Bug") AND status = "Icebox" AND updated &lt;= -90d ORDER BY updated ASC</code>
+                  <button class="copy-btn" type="button" data-copy-text='project = DES AND issuetype in ("Design Task", "Design Bug") AND status = "Icebox" AND updated <= -90d ORDER BY updated ASC'>复制</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -3404,7 +3494,7 @@
           <article class="cheatsheet-poster" aria-label="UI/UX × 产品研发 Jira 极简协同公约（MVP）">
             <div class="cs-head">
               <div>
-                <h2 class="cs-title">UI/UX × 产品研发 Jira 极简协同公约（MVP v2 · 10 条）</h2>
+                <h2 class="cs-title">UI/UX × 产品研发 Jira 极简协同公约（MVP v2.1 · 11 条）</h2>
                 <div class="cs-meta">适用：3–15 人 UI/UX 团队 · 项目 Key: DES · 原生 Parent 零字段膨胀 · 无 # 标签（插单 / 需走查）</div>
               </div>
               <span class="pill pill-accent" data-bind="labelShort">Team-managed (3–8人)</span>
@@ -4256,11 +4346,12 @@
         { num: '7', key: '视觉走查', val: '按模板 B 一次汇总问题，阻塞级建关联 `Design Bug`，细节打包序号评论。' },
         { num: '8', key: '取消隔离', val: '不做需求转 `已取消 (Cancelled)`（Won\'t Do / Duplicate），绝不混入 Done。' },
         { num: '9', key: '核心底线', val: '设计师每日操作 Jira ≤ 3 分钟；指标只看系统瓶颈，绝不排名个人绩效。' },
-        { num: '10', key: '大需求拆单红线', val: '超 L（>5天/≥3模块/≥2人）必建 `Epic` + 多个 `Design Task`（用原生 `Parent` 挂载，关联研发大单），`Sub-task` 严控 ≤5 个/单；只放行近期 Wave 1 进 `Ready`，其余留 `Backlog`；度量严格只算 `Design Task` 与 `Design Bug`。' }
+        { num: '10', key: '大需求拆单红线', val: '超 L（>5天/≥3模块/≥2人）必建 `Epic` + 多个 `Design Task`（用原生 `Parent` 挂载，关联研发大单），`Sub-task` 严控 ≤5 个/单；只放行近期 Wave 1 进 `Ready`，其余留 `Backlog`；度量严格只算 `Design Task` 与 `Design Bug`。' },
+        { num: '11', key: '冷冻池治理（Icebox）', val: '暂缓 ≥2 周且恢复未定才进 `Icebox`（未映射隐藏、不进主看板，严禁塞入废弃垃圾单）；复活须退回 `Backlog` 重过 DoR；每月末 10 分钟扫池，连续 >90 天无人认领批量转 `Cancelled`，活跃度量显式排除 `status != "Icebox"`。' }
       ];
 
       var CHEATSHEET_PLAINTEXT = [
-        '【UI/UX × 产品研发 Jira 极简协同公约（MVP v2）】',
+        '【UI/UX × 产品研发 Jira 极简协同公约（MVP v2.1）】',
         '1. 唯一入口：所有正式设计需求统一提单进 `待排期 (Backlog)`，口头/群聊不算排期。',
         '2. 准入门槛：提单填齐 6 项 DoR + 模板 A（5 项），信息不全不进 `待设计 (Ready)`。',
         '3. 唯一状态：6 态看板（待排期 → 待设计 → 设计中 → 评审中 → 交付与走查 → 已完成）。',
@@ -4270,7 +4361,8 @@
         '7. 视觉走查：按模板 B 一次汇总问题，阻塞级建关联 `Design Bug`，细节打包序号评论。',
         '8. 取消隔离：不做需求转 `已取消 (Cancelled)`（Won\'t Do / Duplicate），绝不混入 Done。',
         '9. 核心底线：设计师每日操作 Jira ≤ 3 分钟；指标只看系统瓶颈，绝不排名个人绩效。',
-        '10. 大需求拆单红线：超 L（>5天/≥3模块/≥2人）必建 `Epic` + 多个 `Design Task`（用原生 `Parent` 挂载，关联研发大单），`Sub-task` 严控 ≤5 个/单；只放行近期 Wave 1 进 `Ready`，其余留 `Backlog`；度量严格只算 `Design Task` 与 `Design Bug`。'
+        '10. 大需求拆单红线：超 L（>5天/≥3模块/≥2人）必建 `Epic` + 多个 `Design Task`（用原生 `Parent` 挂载，关联研发大单），`Sub-task` 严控 ≤5 个/单；只放行近期 Wave 1 进 `Ready`，其余留 `Backlog`；度量严格只算 `Design Task` 与 `Design Bug`。',
+        '11. 冷冻池治理（Icebox）：暂缓 ≥2 周且恢复未定才进 `Icebox`（未映射隐藏、不进主看板，严禁塞入废弃垃圾单）；复活须退回 `Backlog` 重过 DoR；每月末 10 分钟扫池，连续 >90 天无人认领批量转 `Cancelled`，活跃度量显式排除 `status != "Icebox"`。'
       ].join('\n');
 
       /* =====================================================================
